@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>관리자 설정 | 신규입사자 안내</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <strong>관리자 설정</strong>
+        <span>콘텐츠 등록 · 수정 · 삭제</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">사용자 화면</a>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-notice">
+      <h1>관리자 설정 페이지</h1>
+      <p>GitHub Pages용 데모 버전입니다. 입력한 데이터는 현재 브라우저의 localStorage에 저장됩니다.</p>
+      <div class="admin-actions">
+        <button id="resetBtn" class="ghost">샘플 데이터 초기화</button>
+        <button id="exportBtn">데이터 JSON 내보내기</button>
+      </div>
+    </section>
+
+    <section class="admin-grid">
+      <form id="deptForm" class="admin-form">
+        <h2>조직도 관리</h2>
+        <input name="name" placeholder="부서명" required />
+        <input name="parent" placeholder="상위 조직명" />
+        <input name="location" placeholder="위치 예: 본사 3층 A구역" />
+        <input name="owner" placeholder="담당자" />
+        <input name="contact" placeholder="연락처" />
+        <input name="map" placeholder="배치도 이미지 URL" />
+        <textarea name="desc" placeholder="주요 업무 설명"></textarea>
+        <button type="submit">부서 추가</button>
+      </form>
+
+      <form id="programForm" class="admin-form">
+        <h2>사내프로그램 관리</h2>
+        <input name="title" placeholder="프로그램명" required />
+        <input name="category" placeholder="카테고리 예: 업무 시스템" />
+        <input name="link" placeholder="접속 링크" />
+        <textarea name="desc" placeholder="설명"></textarea>
+        <button type="submit">프로그램 추가</button>
+      </form>
+
+      <form id="benefitForm" class="admin-form">
+        <h2>복리후생 관리</h2>
+        <input name="title" placeholder="복리후생명" required />
+        <input name="category" placeholder="카테고리 예: 건강 / 생활지원" />
+        <input name="target" placeholder="대상자" />
+        <textarea name="desc" placeholder="지원 내용 및 신청 방법"></textarea>
+        <button type="submit">복리후생 추가</button>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2>등록 데이터</h2>
+      <div id="adminLists" class="admin-lists"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

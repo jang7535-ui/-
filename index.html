@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>신규입사자 안내</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>
+        <strong>신규입사자 안내</strong>
+        <span>조직 · 사내프로그램 · 복리후생</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#org">조직도</a>
+      <a href="#programs">사내프로그램</a>
+      <a href="#benefits">복리후생</a>
+      <a class="admin-link" href="admin.html">관리자</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Welcome Onboarding Guide</p>
+        <h1>헥토헬스케어 입사를 환영합니다.</h1>
+        <p>입사 초기 필요한 조직, 공간, 사내 프로그램, 복리후생 정보를 한곳에서 확인하세요.</p>
+      </div>
+      <div class="search-card">
+        <label for="searchInput">통합 검색</label>
+        <input id="searchInput" type="search" placeholder="부서, 프로그램, 복리후생 검색" />
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <a class="quick-card" href="#org"><b>조직도</b><span>부서 구조와 위치 확인</span></a>
+      <a class="quick-card" href="#programs"><b>사내프로그램 안내</b><span>업무 시스템 및 제도 확인</span></a>
+      <a class="quick-card" href="#benefits"><b>복리후생</b><span>지원 제도와 신청 방법 확인</span></a>
+    </section>
+
+    <section id="org" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Organization</p>
+        <h2>조직도</h2>
+      </div>
+      <div class="org-layout">
+        <div id="orgTree" class="org-tree"></div>
+        <aside class="detail-panel">
+          <h3 id="deptName">부서를 선택하세요</h3>
+          <p id="deptDesc">조직도에서 부서를 클릭하면 상세 정보와 위치 배치도가 표시됩니다.</p>
+          <dl class="info-list">
+            <div><dt>위치</dt><dd id="deptLocation">-</dd></div>
+            <div><dt>담당자</dt><dd id="deptOwner">-</dd></div>
+            <div><dt>연락처</dt><dd id="deptContact">-</dd></div>
+          </dl>
+          <div class="map-box">
+            <img id="deptMap" alt="부서 배치도" />
+            <p id="mapPlaceholder">등록된 배치도가 없습니다.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="programs" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Internal Programs</p>
+        <h2>사내프로그램 안내</h2>
+      </div>
+      <div id="programList" class="card-grid"></div>
+    </section>
+
+    <section id="benefits" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Benefits</p>
+        <h2>복리후생</h2>
+      </div>
+      <div id="benefitList" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>담당: 성장지원실</span>
+    <span id="lastUpdated"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
