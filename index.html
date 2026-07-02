@@ -19,7 +19,6 @@
       <a href="#org">조직도</a>
       <a href="#programs">사내프로그램</a>
       <a href="#benefits">복리후생</a>
-      <a class="admin-link" href="admin.html">관리자</a>
     </nav>
   </header>
 
@@ -32,12 +31,12 @@
       </div>
       <div class="search-card">
         <label for="searchInput">통합 검색</label>
-        <input id="searchInput" type="search" placeholder="부서, 프로그램, 복리후생 검색" />
+        <input id="searchInput" type="search" placeholder="조직, 구성원, 프로그램, 복리후생 검색" />
       </div>
     </section>
 
     <section class="quick-grid">
-      <a class="quick-card" href="#org"><b>조직도</b><span>부서 구조와 위치 확인</span></a>
+      <a class="quick-card" href="#org"><b>조직도</b><span>상위조직, 부서, 구성원 확인</span></a>
       <a class="quick-card" href="#programs"><b>사내프로그램 안내</b><span>업무 시스템 및 제도 확인</span></a>
       <a class="quick-card" href="#benefits"><b>복리후생</b><span>지원 제도와 신청 방법 확인</span></a>
     </section>
@@ -46,17 +45,23 @@
       <div class="section-head">
         <p class="eyebrow">Organization</p>
         <h2>조직도</h2>
+        <p class="section-desc">상위조직을 클릭하면 소속 구성원과 하위 부서가 표시됩니다. 하위 부서를 클릭하면 해당 부서 구성원이 표시됩니다.</p>
       </div>
       <div class="org-layout">
-        <div id="orgTree" class="org-tree"></div>
+        <div>
+          <div id="orgRootList" class="org-tree"></div>
+          <button id="orgBackBtn" class="ghost org-back" type="button">상위조직 목록으로 돌아가기</button>
+        </div>
         <aside class="detail-panel">
-          <h3 id="deptName">부서를 선택하세요</h3>
-          <p id="deptDesc">조직도에서 부서를 클릭하면 상세 정보와 위치 배치도가 표시됩니다.</p>
+          <p class="eyebrow" id="orgType">Organization Detail</p>
+          <h3 id="deptName">조직을 선택하세요</h3>
+          <div id="orgChildren" class="nested-org"></div>
           <dl class="info-list">
             <div><dt>위치</dt><dd id="deptLocation">-</dd></div>
             <div><dt>담당자</dt><dd id="deptOwner">-</dd></div>
             <div><dt>연락처</dt><dd id="deptContact">-</dd></div>
           </dl>
+          <p id="deptDesc" class="detail-desc">상위조직 또는 부서를 클릭하면 소속 구성원과 하위 부서가 표시됩니다.</p>
           <div class="map-box">
             <img id="deptMap" alt="부서 배치도" />
             <p id="mapPlaceholder">등록된 배치도가 없습니다.</p>

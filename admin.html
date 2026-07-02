@@ -7,40 +7,45 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar admin-topbar">
     <div class="brand">
       <div class="logo">A</div>
       <div>
         <strong>관리자 설정</strong>
-        <span>콘텐츠 등록 · 수정 · 삭제</span>
+        <span>사용자 페이지와 분리된 콘텐츠 관리 페이지</span>
       </div>
     </div>
     <nav>
-      <a href="index.html">사용자 화면</a>
+      <a href="index.html" target="_blank" rel="noopener">사용자 페이지 새 창으로 보기</a>
     </nav>
   </header>
 
   <main class="admin-main">
     <section class="admin-notice">
       <h1>관리자 설정 페이지</h1>
-      <p>GitHub Pages용 데모 버전입니다. 입력한 데이터는 현재 브라우저의 localStorage에 저장됩니다.</p>
+      <p>사용자 페이지와 분리된 관리자 전용 화면입니다. GitHub Pages용 데모 버전이므로 입력 데이터는 현재 브라우저의 localStorage에 저장됩니다.</p>
       <div class="admin-actions">
-        <button id="resetBtn" class="ghost">샘플 데이터 초기화</button>
-        <button id="exportBtn">데이터 JSON 내보내기</button>
+        <button id="resetBtn" class="ghost" type="button">샘플 데이터 초기화</button>
+        <button id="exportBtn" type="button">데이터 JSON 내보내기</button>
       </div>
     </section>
 
     <section class="admin-grid">
       <form id="deptForm" class="admin-form">
         <h2>조직도 관리</h2>
-        <input name="name" placeholder="부서명" required />
-        <input name="parent" placeholder="상위 조직명" />
+        <select name="type" required>
+          <option value="org">상위조직</option>
+          <option value="dept">하위부서</option>
+        </select>
+        <input name="name" placeholder="조직명 / 부서명 예: 경영지원본부, 인사지원실" required />
+        <input name="parent" placeholder="상위 조직명 예: 경영지원본부" />
+        <textarea name="members" placeholder="소속 구성원명 입력&#10;예: 이옥선&#10;이종섭&#10;김지은&#10;장원준"></textarea>
         <input name="location" placeholder="위치 예: 본사 3층 A구역" />
         <input name="owner" placeholder="담당자" />
         <input name="contact" placeholder="연락처" />
         <input name="map" placeholder="배치도 이미지 URL" />
         <textarea name="desc" placeholder="주요 업무 설명"></textarea>
-        <button type="submit">부서 추가</button>
+        <button type="submit">조직 추가</button>
       </form>
 
       <form id="programForm" class="admin-form">

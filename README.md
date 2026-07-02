@@ -1,33 +1,53 @@
 # 신규입사자 안내 웹페이지
 
-GitHub Pages에 바로 배포 가능한 정적 웹페이지입니다.
+GitHub Pages에 업로드 가능한 정적 웹페이지입니다.
 
 ## 파일 구성
 
-- `index.html` : 신규입사자 사용자 화면
-- `admin.html` : 관리자 설정 화면
-- `style.css` : 공통 디자인
-- `app.js` : 사용자 화면 데이터 표시
-- `admin.js` : 관리자 데이터 등록/삭제
+- `index.html` : 신규입사자용 사용자 페이지
+- `admin.html` : 관리자 설정 페이지
+- `style.css` : 공통 스타일
+- `app.js` : 사용자 페이지 및 공통 데이터 로직
+- `admin.js` : 관리자 페이지 로직
 
-## GitHub 등록 방법
+## 주요 수정사항
 
-1. GitHub에서 새 Repository 생성
-2. 위 파일 전체 업로드
-3. Repository 메뉴에서 `Settings` 클릭
-4. 좌측 `Pages` 클릭
-5. `Build and deployment`에서 Source를 `Deploy from a branch`로 선택
-6. Branch를 `main`, 폴더를 `/root`로 선택
-7. Save 클릭
-8. 생성된 GitHub Pages URL 접속
+1. 사용자 페이지와 관리자 페이지를 분리했습니다.
+   - 사용자 페이지 상단에서는 관리자 링크를 제거했습니다.
+   - 관리자 페이지는 `admin.html`로 별도 접속합니다.
 
-## 관리자 페이지
+2. 조직도 표시 방식을 변경했습니다.
+   - 사용자 페이지에서는 상위조직명만 먼저 표시됩니다.
+   - 상위조직 클릭 시 소속 구성원과 하위 부서가 표시됩니다.
+   - 하위 부서 클릭 시 해당 부서 구성원이 표시됩니다.
 
-- `https://계정명.github.io/저장소명/admin.html`
+## 조직도 예시
+
+경영지원본부 클릭 시:
+
+- 경영지원본부
+  - 이옥선
+  - 인사지원실
+  - 재무회계팀
+
+인사지원실 클릭 시:
+
+- 인사지원실
+  - 이종섭
+  - 김지은
+  - 장원준
+
+## GitHub Pages 등록 방법
+
+1. GitHub 저장소 생성
+2. 본 폴더 안의 파일을 저장소 루트에 업로드
+3. Settings → Pages 이동
+4. Branch를 `main`, Folder를 `/root`로 선택
+5. Save 클릭
+6. 발급된 GitHub Pages URL 접속
 
 ## 주의사항
 
-현재 버전은 GitHub Pages에서 동작할 수 있도록 서버 없이 제작되었습니다.
-관리자에서 입력한 데이터는 각 브라우저의 localStorage에 저장됩니다.
-
-즉, 실제 운영에서 여러 관리자가 동일 데이터를 공유하려면 Firebase, Supabase, 별도 DB/API 서버 연동이 필요합니다.
+현재 버전은 GitHub Pages용 정적 페이지입니다.
+관리자에서 입력한 데이터는 현재 브라우저의 `localStorage`에 저장됩니다.
+전 직원이 동일한 데이터를 보게 하려면 Firebase, Supabase, Google Sheets API 등 별도 DB 연동이 필요합니다.
